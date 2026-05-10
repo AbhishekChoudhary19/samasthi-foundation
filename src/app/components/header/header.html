@@ -1,0 +1,20 @@
+<header class="navbar">
+    <div class="navbar__container">
+        <img src="/assets/images/SAMASHTI_FOUNDATION_LOGO-SMALL__2_-removebg-preview.png" height="65" routerLink="/">
+
+        <button class="navbar__toggle" id="navbarToggle" aria-label="Open menu" (click)="toggleMenu()">&#9776;</button>
+
+        <nav class="navbar__menu" [class.is-active]="isMenuActive" id="navbarMenu">
+            <ul class="navbar__list">
+                <li class="navbar__item"><a routerLink="/" class="navbar__link">Home</a></li>
+                <li class="navbar__item"><a routerLink="/about" class="navbar__link">About</a></li>
+                <li class="navbar__item"><a routerLink="/projects" class="navbar__link">Projects</a></li>
+                <li class="navbar__item"><a routerLink="/gallery" class="navbar__link">Gallery</a></li>
+
+                <li class="navbar__item navbar__item--cta">
+                    <a routerLink="/donation" class="navbar__link navbar__link--cta">Donate</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,239 @@
+<!-- NAV -->
+  
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+
+    <!-- Parallax depth layers -->
+    <div class="hero-layer-sky" id="pl-sky"></div>
+    <div class="hero-layer-far" id="pl-far"></div>
+    <div class="hero-layer-mid" id="pl-mid"></div>
+    <div class="hero-layer-vignette"></div>
+
+    <!-- Foreground floating elements -->
+    <div class="hero-layer-fore" id="pl-fore">
+      <!-- Bokeh orbs -->
+      <div class="bokeh" style="width:180px;height:180px;top:15%;left:8%;--dur:14s;--delay:0s;"></div>
+      <div class="bokeh" style="width:100px;height:100px;top:60%;left:80%;--dur:11s;--delay:2s;"></div>
+      <div class="bokeh"
+        style="width:240px;height:240px;top:70%;left:50%;--dur:16s;--delay:1s;background:rgba(82,183,136,0.08)"></div>
+      <!-- Particles -->
+      <div class="particle" style="width:6px;height:6px;top:20%;left:18%;--dur:7s;--delay:0s;--op:0.5;"></div>
+      <div class="particle" style="width:4px;height:4px;top:45%;left:75%;--dur:9s;--delay:1.5s;--op:0.35;"></div>
+      <div class="particle" style="width:5px;height:5px;top:35%;left:55%;--dur:6s;--delay:3s;--op:0.45;"></div>
+      <div class="particle" style="width:7px;height:7px;top:70%;left:30%;--dur:11s;--delay:0.5s;--op:0.3;"></div>
+      <div class="particle"
+        style="width:3px;height:3px;top:80%;left:65%;--dur:8s;--delay:2s;--op:0.5;background:rgba(201,168,76,0.7);">
+      </div>
+
+    </div>
+
+    <!-- Left-edge scroll progress indicator -->
+    <div class="hero-progress-line">
+      <span class="progress-label">Scroll</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="hero-progress"></div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="hero-content">
+      <div class="hero-rule"></div>
+      <p class="hero-tag">Our Story in Pictures</p>
+
+      <h1 class="hero-headline">
+        <span class="word-row"><span class="word-inner">A Glimpse</span></span>
+        <span class="word-row"><span class="word-inner">of our</span></span>
+        <span class="word-row"><span class="word-inner"><em>Green Journey</em></span></span>
+      </h1>
+
+      <p class="hero-sub">From seed to forest — every photograph is a testament to nature's resilience and the
+        communities we serve across Madhugiri.</p>
+
+      <div class="hero-cta">
+        <a href="#gallery-main" class="hero-cta-scroll">
+          <span class="scroll-line"></span>
+          Explore Gallery
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num">13,500+</span>
+        <span class="stat-label">Saplings Planted</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Years of Impact</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">45+</span>
+        <span class="stat-label">Partner Farmers</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Events Captured</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- YEAR FILTER TABS -->
+  <div class="tabs-section">
+    <button class="tab-btn active" data-year="all">All Years</button>
+    <button class="tab-btn" data-year="2022">2022</button>
+    <button class="tab-btn" data-year="2023">2023</button>
+    <button class="tab-btn" data-year="2025">2025</button>
+  </div>
+
+  <!-- GALLERY -->
+  <main id="gallery-main">
+
+    <!-- 2022 SECTION 1: Krsivana Launch -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Krsivana Launch — 2022</h2>
+          <p class="section-desc">At Samashti Foundation, we believe agroforestry is essential in tackling climate
+            change and improving agricultural output. The launch happened in the presence of Dr Loganathan, KVK
+            Hirehalli, NSS student volunteers and CSR partners.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-krsivana-2022">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2022 SECTION 2: Trainings -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Trainings</h2>
+          <p class="section-desc">Samashti Foundation conducted trainings on soil testing, seed management and benefits
+            of agroforestry for local farmers. Our goal is to educate farmers and communities about the transformative
+            power of agroforestry.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-trainings"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2022 SECTION 3: Soil Testing -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Soil Testing</h2>
+          <p class="section-desc">Educating farmers on the science of soil — because understanding what lies beneath the
+            surface is the first step toward sustainable and productive agriculture.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-soil-testing"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2022 SECTION 4: Soil Day Event -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Soil Day Event</h2>
+          <p class="section-desc">We proudly celebrated Soil Day at Hunasvadi by painting the Government Primary School
+            to educate children to become Soil Warriors and take care of the earth.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-soil-day"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2023 SECTION 5: Krsivana 2023 -->
+    <section class="gallery-section" data-year-section="2023">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <div class="section-meta">
+          <div class="section-year">2023</div>
+          <h2 class="section-title">Krsivana — 2023</h2>
+          <p class="section-desc">During this year the project was extended to plant 4,000 tree saplings at Hunasvadi,
+            deepening our roots in the community and the landscape.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-krsivana-2023"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2023 SECTION 6: Soilday Painting -->
+    <section class="gallery-section" data-year-section="2023">
+      <div class="section-header">
+        <div class="section-number">06</div>
+        <div class="section-meta">
+          <div class="section-year">2023</div>
+          <h2 class="section-title">Soilday Painting</h2>
+          <p class="section-desc">An annual commitment to making young minds stewards of the soil — painting classrooms
+            with lessons of the earth and hope for future harvests.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-soilday-painting"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2025 SECTION 7: Krsivana 2025 -->
+    <section class="gallery-section" data-year-section="2025">
+      <div class="section-header">
+        <div class="section-number">07</div>
+        <div class="section-meta">
+          <div class="section-year">2025</div>
+          <h2 class="section-title">Krsivana — 2025</h2>
+          <p class="section-desc">This year we explored new areas of Madhugiri — Chembenahalli — where we planted 2,250
+            agroforestry saplings for 15 progressive farmers, expanding our forest network.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-krsivana-2025"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2025 SECTION 8: AgriHackathon -->
+    <section class="gallery-section" data-year-section="2025">
+      <div class="section-header">
+        <div class="section-number">08</div>
+        <div class="section-meta">
+          <div class="section-year">2025</div>
+          <h2 class="section-title">AgriHackathon — 2025</h2>
+          <p class="section-desc">Sponsored by Dayananda Sagar College and conducted in association with KVK Hirehalli,
+            the hackathon brought together 35 teams from 5 colleges to develop technology solutions for real-time farmer
+            challenges.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-agrihack"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&#8592;</button>
+      <img id="lb-img" src="" alt="Gallery image" />
+      <button class="lb-btn lb-next" id="lb-next" aria-label="Next">&#8594;</button>
+      <p class="lightbox-caption" id="lb-caption"></p>
+      <p class="lb-counter" id="lb-counter"></p>
+    </div>
+  </div>

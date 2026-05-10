@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Samashti Foundation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --green-deep: #1a3a2a;
+      --green-mid: #2d6a4f;
+      --green-leaf: #52b788;
+      --gold: #c9a84c;
+      --cream: #f5f0e8;
+      --sand: #e8dcc8;
+      --text-dark: #1c2b1e;
+      --text-light: #5a6e5c;
+
+      /* Standard Site Variables */
+      --color-background: #ffffff;
+      --color-text-primary: #1d1d1f;
+      --color-link-secondary: #5f5f65;
+      --color-cta: #0e6633;
+      --color-cta-text: #ffffff;
+      --color-cta-shadow: rgba(155, 139, 140, 0.4);
+      --font-family-sans-serif: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-weight-bold: 700;
+      --navbar-height: 80px;
+      --navbar-padding: 1.5rem;
+      --container-width: 1200px;
+      --transition-speed: 0.2s;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-image: url(assets/images/rra7.jpg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV (Standard) ── */
+    .navbar {
+      height: var(--navbar-height);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: white;
+      border-bottom: 1px solid #ffffff;
+    }
+
+    .navbar__container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 var(--navbar-padding);
+    }
+
+    .navbar__brand {
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+    }
+
+    .navbar__toggle {
+      display: block;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .navbar__menu {
+      display: none;
+      position: absolute;
+      top: var(--navbar-height);
+      left: 0;
+      width: 100%;
+      background-color: var(--color-background);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar__menu.is-active {
+      display: block;
+    }
+
+    .navbar__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar__item:not(:last-child) {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .navbar__link {
+      display: block;
+      padding: 1.25rem var(--navbar-padding);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .navbar__link:not(.navbar__link--cta) {
+      color: var(--color-link-secondary);
+    }
+
+    .navbar__link:not(.navbar__link--cta):hover {
+      color: var(--color-text-primary);
+    }
+
+    .navbar__link:not(.navbar__link--cta):hover {
+      text-decoration: underline;
+    }
+
+    .navbar__link--cta {
+      color: var(--color-cta);
+      font-weight: var(--font-weight-bold);
+    }
+
+    :is(.navbar__toggle, .navbar__link):focus-visible {
+      outline: 2px solid var(--color-cta);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .navbar__toggle {
+        display: none;
+      }
+
+      .navbar__menu {
+        display: flex;
+        align-items: center;
+        position: static;
+        width: auto;
+        background: none;
+        box-shadow: none;
+      }
+
+      .navbar__list {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .navbar__item:not(:last-child) {
+        border: none;
+      }
+
+      .navbar__link {
+        padding: 0.5rem;
+        position: relative;
+      }
+
+      .navbar__item--cta {
+        margin-left: 1rem;
+      }
+
+      .navbar__link--cta {
+        color: var(--color-cta-text);
+        background-color: var(--color-cta);
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        transition: transform var(--transition-speed) ease,
+          box-shadow var(--transition-speed) ease;
+      }
+
+      .navbar__link--cta:hover,
+      .navbar__link--cta:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px var(--color-cta-shadow);
+        color: var(--color-cta-text);
+      }
+    }
+
+    /* ── HERO PARALLAX ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Layer 0 — deep sky / gradient base */
+    .hero-layer-sky {
+      position: absolute;
+      inset: -20% 0;
+      background: linear-gradient(180deg,
+          #0a1a10 0%,
+          #112b1a 30%,
+          #1a4a2a 65%,
+          #2d6a4f 100%);
+      will-change: transform;
+      z-index: 0;
+    }
+
+    /* Layer 1 — far background (slowest) */
+    .hero-layer-far {
+      position: absolute;
+      inset: -25% 0 -5%;
+      background: url('') center 60% / cover no-repeat;
+      opacity: 0.35;
+      will-change: transform;
+      z-index: 1;
+    }
+
+    /* Layer 2 — mid landscape */
+    .hero-layer-mid {
+      position: absolute;
+      inset: -15% 0 -8%;
+      background: url('assets/images/gallery-bg.JPG') center 40% / cover no-repeat;
+      opacity: 0.55;
+      will-change: transform;
+      z-index: 2;
+    }
+
+    /* Layer 3 — colour overlay vignette */
+    .hero-layer-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(26, 58, 42, 0.95) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 40% at 50% 0%, rgba(8, 18, 12, 0.9) 0%, transparent 70%),
+        linear-gradient(to bottom, rgba(8, 18, 12, 0.55) 0%, transparent 40%, rgba(15, 35, 22, 0.75) 100%);
+    }
+
+    /* Layer 4 — foreground leaves/bokeh floating elements */
+    .hero-layer-fore {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.6), transparent);
+      will-change: transform;
+      animation: floatParticle var(--dur, 8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatParticle {
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1);
+        opacity: var(--op, 0.4);
+      }
+
+      50% {
+        transform: translateY(-22px) scale(1.1);
+        opacity: calc(var(--op, 0.4) * 1.6);
+      }
+    }
+
+    /* Bokeh dots */
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.12);
+      filter: blur(8px);
+      will-change: transform;
+      animation: bokehFloat var(--dur, 12s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes bokehFloat {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      33% {
+        transform: translate(12px, -18px);
+      }
+
+      66% {
+        transform: translate(-8px, -30px);
+      }
+    }
+
+    /* Leaf silhouettes */
+    .leaf-silhouette {
+      position: absolute;
+      opacity: 0.07;
+      font-size: var(--sz, 80px);
+      will-change: transform;
+      animation: leafDrift var(--dur, 20s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      filter: blur(1px);
+      color: #52b788;
+      user-select: none;
+    }
+
+    @keyframes leafDrift {
+
+      0%,
+      100% {
+        transform: rotate(var(--rot, 0deg)) translateY(0);
+      }
+
+      50% {
+        transform: rotate(calc(var(--rot, 0deg) + 8deg)) translateY(-14px);
+      }
+    }
+
+    /* ── HERO CONTENT ── */
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 860px;
+    }
+
+    /* Eye-line rule */
+    .hero-rule {
+      width: 1px;
+      height: 0;
+      background: var(--gold);
+      margin-bottom: 28px;
+      animation: growLine 1s 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes growLine {
+      to {
+        height: 56px;
+      }
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: revealFade 0.8s 0.9s ease forwards;
+    }
+
+    /* Split-word headline */
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      color: #fff;
+      line-height: 1.05;
+      overflow: hidden;
+    }
+
+    .hero-headline .word-row {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-headline .word-inner {
+      display: block;
+      transform: translateY(110%);
+      animation: slideWordUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-headline .word-row:nth-child(1) .word-inner {
+      animation-delay: 0.7s;
+    }
+
+    .hero-headline .word-row:nth-child(2) .word-inner {
+      animation-delay: 0.9s;
+    }
+
+    .hero-headline .word-row:nth-child(3) .word-inner {
+      animation-delay: 1.1s;
+    }
+
+    .hero-headline em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    @keyframes slideWordUp {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 500px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: revealFade 1s 1.4s ease forwards;
+    }
+
+    /* CTA row */
+    .hero-cta {
+      margin-top: 44px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      animation: revealFade 1s 1.6s ease forwards;
+    }
+
+    .hero-cta-scroll {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .hero-cta-scroll:hover {
+      color: var(--gold);
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left;
+      animation: scrollLine 1.8s 2s ease infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scaleX(1.6);
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes revealFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Stats strip inside hero */
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 20, 14, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-stat {
+      padding: 22px 40px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      animation: revealFade 0.8s ease forwards;
+    }
+
+    .hero-stat:nth-child(1) {
+      animation-delay: 1.8s;
+    }
+
+    .hero-stat:nth-child(2) {
+      animation-delay: 1.95s;
+    }
+
+    .hero-stat:nth-child(3) {
+      animation-delay: 2.1s;
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Scroll indicator line (left edge) */
+    .hero-progress-line {
+      position: absolute;
+      left: 5%;
+      top: 50%;
+      z-index: 6;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: revealFade 1s 2.2s ease forwards;
+    }
+
+    .progress-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .progress-track {
+      width: 1px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--gold);
+      height: 0%;
+      transition: height 0.1s linear;
+    }
+
+    /* ── YEAR TABS ── */
+    .tabs-section {
+      position: sticky;
+      top: 65px;
+      z-index: 80;
+      background: white;
+      border-bottom: 2px solid var(--sand);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 18px 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      position: relative;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--green-mid);
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-btn.active {
+      color: var(--green-deep);
+      font-weight: 500;
+    }
+
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .tab-btn:hover {
+      color: var(--green-mid);
+    }
+
+    /* ── MAIN GALLERY ── */
+    main {
+      padding: 70px 5% 100px;
+    }
+
+    /* Section */
+    .gallery-section {
+      margin-bottom: 90px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .gallery-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .section-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--sand);
+      line-height: 1;
+      font-weight: 700;
+      min-width: 60px;
+    }
+
+    .section-year {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-leaf);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--green-deep);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.75;
+      max-width: 680px;
+    }
+
+    /* Masonry-style grid */
+    .photo-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .photo-grid {
+        columns: 2;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .photo-grid {
+        columns: 1;
+      }
+    }
+
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(26, 58, 42, 0.08);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .photo-item.visible {
+      animation: cardIn 0.6s ease forwards;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(26, 58, 42, 0.2);
+    }
+
+    .photo-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 58, 42, 0.7) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .photo-item:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .overlay-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      backdrop-filter: blur(6px);
+    }
+
+    .overlay-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: #fff;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 20, 14, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      transform: scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lightbox.open .lightbox-inner {
+      transform: scale(1);
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-caption {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .lb-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .lb-btn:hover {
+      background: rgba(82, 183, 136, 0.3);
+    }
+
+    .lb-prev {
+      left: -70px;
+    }
+
+    .lb-next {
+      right: -70px;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lb-close:hover {
+      background: rgba(220, 80, 80, 0.5);
+    }
+
+    .lb-counter {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    /* ── FOOTER (Standard) ── */
+    .footer {
+      background: url("https://images.pexels.com/photos/693776/pexels-photo-693776.jpeg") center/cover no-repeat;
+      position: relative;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      border-radius: 10px;
+      padding: 0;
+      /* Override internal padding if any */
+    }
+
+    .footer-overlay {
+      background: rgba(0, 0, 0, 0.418);
+      padding: 60px 8% 20px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #8cff8c;
+    }
+
+    .footer-col p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #ddd;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #8cff8c;
+    }
+
+    .footer-col input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .footer-col button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .footer-col button:hover {
+      background: #43a047;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background: #4CAF50;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Decorative leaf motif */
+    .leaf-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 60px 0;
+    }
+
+    .leaf-divider::before,
+    .leaf-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    .leaf-divider-icon {
+      color: var(--green-leaf);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="navbar__container">
+      <a href="index.html">
+        <img src="assets/images/SAMASHTI_FOUNDATION_LOGO-SMALL__2_-removebg-preview.png" height="65"
+          alt="Samashti Foundation Logo">
+      </a>
+
+      <button class="navbar__toggle" id="navbarToggle" aria-label="Open menu" aria-controls="navbarMenu"
+        aria-expanded="false">&#9776;</button>
+
+      <nav class="navbar__menu" id="navbarMenu">
+        <ul class="navbar__list">
+          <li class="navbar__item"><a href="about.html" class="navbar__link">About</a></li>
+          <li class="navbar__item"><a href="projects.html" class="navbar__link">Projects</a></li>
+          <li class="navbar__item"><a href="gallery.html" class="navbar__link">Gallery</a></li>
+          <li class="navbar__item navbar__item--cta">
+            <a href="donation.html" class="navbar__link navbar__link--cta">Donate</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+
+    <!-- Parallax depth layers -->
+    <div class="hero-layer-sky" id="pl-sky"></div>
+    <div class="hero-layer-far" id="pl-far"></div>
+    <div class="hero-layer-mid" id="pl-mid"></div>
+    <div class="hero-layer-vignette"></div>
+
+    <!-- Foreground floating elements -->
+    <div class="hero-layer-fore" id="pl-fore">
+      <!-- Bokeh orbs -->
+      <div class="bokeh" style="width:180px;height:180px;top:15%;left:8%;--dur:14s;--delay:0s;"></div>
+      <div class="bokeh" style="width:100px;height:100px;top:60%;left:80%;--dur:11s;--delay:2s;"></div>
+      <div class="bokeh"
+        style="width:240px;height:240px;top:70%;left:50%;--dur:16s;--delay:1s;background:rgba(82,183,136,0.08)"></div>
+      <!-- Particles -->
+      <div class="particle" style="width:6px;height:6px;top:20%;left:18%;--dur:7s;--delay:0s;--op:0.5;"></div>
+      <div class="particle" style="width:4px;height:4px;top:45%;left:75%;--dur:9s;--delay:1.5s;--op:0.35;"></div>
+      <div class="particle" style="width:5px;height:5px;top:35%;left:55%;--dur:6s;--delay:3s;--op:0.45;"></div>
+      <div class="particle" style="width:7px;height:7px;top:70%;left:30%;--dur:11s;--delay:0.5s;--op:0.3;"></div>
+      <div class="particle"
+        style="width:3px;height:3px;top:80%;left:65%;--dur:8s;--delay:2s;--op:0.5;background:rgba(201,168,76,0.7);">
+      </div>
+      <!-- Leaf silhouettes -->
+      <div class="leaf-silhouette" style="top:10%;left:5%;--sz:120px;--rot:-25deg;--dur:18s;--delay:0s;">🌿</div>
+      <div class="leaf-silhouette" style="top:55%;right:4%;--sz:90px;--rot:20deg;--dur:22s;--delay:3s;">🍃</div>
+      <div class="leaf-silhouette" style="top:80%;left:15%;--sz:70px;--rot:10deg;--dur:15s;--delay:1s;">🌱</div>
+      <div class="leaf-silhouette" style="top:25%;right:12%;--sz:100px;--rot:-10deg;--dur:19s;--delay:4s;">🌿</div>
+    </div>
+
+    <!-- Left-edge scroll progress indicator -->
+    <div class="hero-progress-line">
+      <span class="progress-label">Scroll</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="hero-progress"></div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="hero-content">
+      <div class="hero-rule"></div>
+      <p class="hero-tag">Our Story in Pictures</p>
+
+      <h1 class="hero-headline">
+        <span class="word-row"><span class="word-inner">A Glimpse</span></span>
+        <span class="word-row"><span class="word-inner">of our</span></span>
+        <span class="word-row"><span class="word-inner"><em>Green Journey</em></span></span>
+      </h1>
+
+      <p class="hero-sub">From seed to forest — every photograph is a testament to nature's resilience and the
+        communities we serve across Madhugiri.</p>
+
+      <div class="hero-cta">
+        <a href="#gallery-main" class="hero-cta-scroll">
+          <span class="scroll-line"></span>
+          Explore Gallery
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num">6,250+</span>
+        <span class="stat-label">Saplings Planted</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Years of Impact</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Partner Farmers</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Events Captured</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- YEAR FILTER TABS -->
+  <div class="tabs-section">
+    <button class="tab-btn active" data-year="all">All Years</button>
+    <button class="tab-btn" data-year="2022">2022</button>
+    <button class="tab-btn" data-year="2023">2023</button>
+    <button class="tab-btn" data-year="2025">2025</button>
+  </div>
+
+  <!-- GALLERY -->
+  <main id="gallery-main">
+
+    <!-- 2022 SECTION 1: Krsivana Launch -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Krsivana Launch — 2022</h2>
+          <p class="section-desc">At Samashti Foundation, we believe agroforestry is essential in tackling climate
+            change and improving agricultural output. The launch happened in the presence of Dr Loganathan, KVK
+            Hirehalli, NSS student volunteers and CSR partners.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-krsivana-2022">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2022 SECTION 2: Trainings -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Trainings</h2>
+          <p class="section-desc">Samashti Foundation conducted trainings on soil testing, seed management and benefits
+            of agroforestry for local farmers. Our goal is to educate farmers and communities about the transformative
+            power of agroforestry.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-trainings"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2022 SECTION 3: Soil Testing -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Soil Testing</h2>
+          <p class="section-desc">Educating farmers on the science of soil — because understanding what lies beneath the
+            surface is the first step toward sustainable and productive agriculture.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-soil-testing"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2022 SECTION 4: Soil Day Event -->
+    <section class="gallery-section" data-year-section="2022">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <div class="section-meta">
+          <div class="section-year">2022</div>
+          <h2 class="section-title">Soil Day Event</h2>
+          <p class="section-desc">We proudly celebrated Soil Day at Hunasvadi by painting the Government Primary School
+            to educate children to become Soil Warriors and take care of the earth.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-soil-day"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2023 SECTION 5: Krsivana 2023 -->
+    <section class="gallery-section" data-year-section="2023">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <div class="section-meta">
+          <div class="section-year">2023</div>
+          <h2 class="section-title">Krsivana — 2023</h2>
+          <p class="section-desc">During this year the project was extended to plant 4,000 tree saplings at Hunasvadi,
+            deepening our roots in the community and the landscape.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-krsivana-2023"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2023 SECTION 6: Soilday Painting -->
+    <section class="gallery-section" data-year-section="2023">
+      <div class="section-header">
+        <div class="section-number">06</div>
+        <div class="section-meta">
+          <div class="section-year">2023</div>
+          <h2 class="section-title">Soilday Painting</h2>
+          <p class="section-desc">An annual commitment to making young minds stewards of the soil — painting classrooms
+            with lessons of the earth and hope for future harvests.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-soilday-painting"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2025 SECTION 7: Krsivana 2025 -->
+    <section class="gallery-section" data-year-section="2025">
+      <div class="section-header">
+        <div class="section-number">07</div>
+        <div class="section-meta">
+          <div class="section-year">2025</div>
+          <h2 class="section-title">Krsivana — 2025</h2>
+          <p class="section-desc">This year we explored new areas of Madhugiri — Chembenahalli — where we planted 2,250
+            agroforestry saplings for 15 progressive farmers, expanding our forest network.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-krsivana-2025"></div>
+    </section>
+
+    <div class="leaf-divider"><span class="leaf-divider-icon">🌿</span></div>
+
+    <!-- 2025 SECTION 8: AgriHackathon -->
+    <section class="gallery-section" data-year-section="2025">
+      <div class="section-header">
+        <div class="section-number">08</div>
+        <div class="section-meta">
+          <div class="section-year">2025</div>
+          <h2 class="section-title">AgriHackathon — 2025</h2>
+          <p class="section-desc">Sponsored by Dayananda Sagar College and conducted in association with KVK Hirehalli,
+            the hackathon brought together 35 teams from 5 colleges to develop technology solutions for real-time farmer
+            challenges.</p>
+        </div>
+      </div>
+      <div class="photo-grid" id="grid-agrihack"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-overlay">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <p>Don’t miss updates on sustainable farming & rural development.</p>
+          <input type="email" placeholder="Email">
+          <button>Subscribe</button>
+        </div>
+
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <ul>
+            <li><a href="about.html">Our Mission</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#">Volunteer</a></li>
+            <li><a href="donation.html">Donate</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect With Us</h4>
+          <div class="social-icons">
+            <a href="https://www.instagram.com/samashtifoundation/" target="_blank">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/samashtifoundation.org/" target="_blank">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/samashti-foundation/" target="_blank">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-bottom">
+        © 2025 Samasthi Foundation. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&#8592;</button>
+      <img id="lb-img" src="" alt="Gallery image" />
+      <button class="lb-btn lb-next" id="lb-next" aria-label="Next">&#8594;</button>
+      <p class="lightbox-caption" id="lb-caption"></p>
+      <p class="lb-counter" id="lb-counter"></p>
+    </div>
+  </div>
+
+  <script>
+    // ── IMAGE DATA ──
+    // Using Unsplash nature/farming images as placeholders — replace src with actual site images
+    const sections = [
+      {
+        id: 'grid-krsivana-2022', year: '2022', label: 'Krsivana Launch 2022',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80', alt: 'Krsivana Launch ceremony' },
+          { src: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80', alt: 'Tree saplings' },
+          { src: 'https://images.unsplash.com/photo-1592982537447-6f2a6a0a7b2f?w=800&q=80', alt: 'Farmers gathering' },
+          { src: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80', alt: 'Field preparation' },
+          { src: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80', alt: 'Community volunteers' },
+          { src: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80', alt: 'Green landscape' },
+          { src: 'https://images.unsplash.com/photo-1543165944-999a4b72cbdb?w=800&q=80', alt: 'Planting saplings' },
+          { src: 'https://images.unsplash.com/photo-1473492201326-7c01dd2e596b?w=800&q=80', alt: 'NSS volunteers' },
+          { src: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=800&q=80', alt: 'Launch event' },
+        ]
+      },
+      {
+        id: 'grid-trainings', year: '2022', label: 'Trainings',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80', alt: 'Farmer training session' },
+          { src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80', alt: 'Knowledge sharing' },
+          { src: 'https://images.unsplash.com/photo-1559523161-0fc0d8b814f4?w=800&q=80', alt: 'Seed management training' },
+          { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80', alt: 'Field demonstration' },
+          { src: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80', alt: 'Community outreach' },
+          { src: 'https://images.unsplash.com/photo-1589935447067-5531094415d1?w=800&q=80', alt: 'Workshop' },
+        ]
+      },
+      {
+        id: 'grid-soil-testing', year: '2022', label: 'Soil Testing',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1572099606223-6e29045d7de3?w=800&q=80', alt: 'Soil sample collection' },
+          { src: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80', alt: 'Lab analysis' },
+          { src: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80', alt: 'Field soil testing' },
+          { src: 'https://images.unsplash.com/photo-1485833077593-4278bba3f11f?w=800&q=80', alt: 'Soil health assessment' },
+          { src: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=800&q=80', alt: 'Farmer education' },
+          { src: 'https://images.unsplash.com/photo-1500673922987-e212871fec22?w=800&q=80', alt: 'Field results' },
+          { src: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800&q=80', alt: 'Nature conservation' },
+        ]
+      },
+      {
+        id: 'grid-soil-day', year: '2022', label: 'Soil Day Event',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80', alt: 'Children painting school walls' },
+          { src: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80', alt: 'School painting event' },
+          { src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80', alt: 'Soil warriors program' },
+          { src: 'https://images.unsplash.com/photo-1544717301-9cdcb1f5940f?w=800&q=80', alt: 'Village school Hunasvadi' },
+          { src: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80', alt: 'Environmental education' },
+          { src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80', alt: 'Soil Day celebration' },
+        ]
+      },
+      {
+        id: 'grid-krsivana-2023', year: '2023', label: 'Krsivana 2023',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=800&q=80', alt: '4000 saplings planted' },
+          { src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80', alt: 'Hunasvadi forest planting' },
+          { src: 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=80', alt: 'Agroforestry expansion' },
+          { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', alt: 'Tree plantation drive' },
+          { src: 'https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?w=800&q=80', alt: 'Forest growth' },
+          { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80', alt: 'Community participation' },
+          { src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80', alt: 'Green corridor' },
+          { src: 'https://images.unsplash.com/photo-1476673160081-cf065607f449?w=800&q=80', alt: 'Farmer coordination' },
+          { src: 'https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?w=800&q=80', alt: 'Biodiversity planting' },
+          { src: 'https://images.unsplash.com/photo-1547065927-a74f4e0d7c03?w=800&q=80', alt: 'Forest canopy' },
+        ]
+      },
+      {
+        id: 'grid-soilday-painting', year: '2023', label: 'Soilday Painting 2023',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?w=800&q=80', alt: 'School wall painting' },
+          { src: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=800&q=80', alt: 'Students as soil warriors' },
+          { src: 'https://images.unsplash.com/photo-1599640842225-85d111c60e6b?w=800&q=80', alt: 'Art for the earth' },
+          { src: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&q=80', alt: 'Mural creation' },
+          { src: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80', alt: 'Children creating art' },
+          { src: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80', alt: 'School transformation' },
+          { src: 'https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=800&q=80', alt: 'Environmental awareness' },
+          { src: 'https://images.unsplash.com/photo-1544717301-9cdcb1f5940f?w=800&q=80', alt: 'Painted school Hunasvadi' },
+        ]
+      },
+      {
+        id: 'grid-krsivana-2025', year: '2025', label: 'Krsivana 2025',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80', alt: 'Chembenahalli planting' },
+          { src: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80', alt: '2250 saplings Madhugiri' },
+          { src: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80', alt: 'Progressive farmers' },
+          { src: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=800&q=80', alt: 'New forest area' },
+          { src: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800&q=80', alt: 'Agroforestry 2025' },
+          { src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80', alt: 'Forest expansion' },
+          { src: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=800&q=80', alt: 'Farmer partnership' },
+          { src: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=800&q=80', alt: 'Sustainable agriculture' },
+          { src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80', alt: 'Green Madhugiri' },
+        ]
+      },
+      {
+        id: 'grid-agrihack', year: '2025', label: 'AgriHackathon 2025',
+        images: [
+          { src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80', alt: 'Hackathon teams' },
+          { src: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80', alt: 'Tech solutions for farmers' },
+          { src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80', alt: 'Student presentations' },
+          { src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80', alt: 'AgriHack 2025' },
+          { src: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80', alt: 'Innovation session' },
+          { src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80', alt: 'College teams' },
+          { src: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80', alt: 'Dayananda Sagar event' },
+          { src: 'https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=800&q=80', alt: 'KVK knowledge session' },
+          { src: 'https://images.unsplash.com/photo-1558403194-611308249627?w=800&q=80', alt: 'Award ceremony' },
+          { src: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80', alt: 'Tech and nature' },
+        ]
+      }
+    ];
+
+    // All images flattened for lightbox navigation
+    let allImages = [];
+    let currentLBIndex = 0;
+
+    // ── BUILD GRIDS ──
+    sections.forEach(section => {
+      const grid = document.getElementById(section.id);
+      if (!grid) return;
+      section.images.forEach((img, i) => {
+        const globalIdx = allImages.length;
+        allImages.push({ ...img, label: section.label });
+
+        const item = document.createElement('div');
+        item.className = 'photo-item';
+        item.style.animationDelay = (i * 0.07) + 's';
+        item.dataset.index = globalIdx;
+        item.innerHTML = `
+      <img src="${img.src}" alt="${img.alt}" loading="lazy"/>
+      <div class="photo-overlay">
+        <div class="overlay-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="white" stroke-width="2"/></svg>
+        </div>
+      </div>
+    `;
+        item.addEventListener('click', () => openLightbox(globalIdx));
+        grid.appendChild(item);
+      });
+    });
+
+    // ── INTERSECTION OBSERVER FOR ANIMATIONS ──
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.gallery-section').forEach(s => sectionObserver.observe(s));
+
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.photo-item').forEach(c => cardObserver.observe(c));
+
+    // ── PARALLAX ENGINE ──
+    const hero = document.getElementById('hero');
+    const plSky = document.getElementById('pl-sky');
+    const plFar = document.getElementById('pl-far');
+    const plMid = document.getElementById('pl-mid');
+    const plFore = document.getElementById('pl-fore');
+    const progress = document.getElementById('hero-progress');
+
+    let ticking = false;
+    let mouseX = 0, mouseY = 0;
+    let targetMouseX = 0, targetMouseY = 0;
+
+    // Smooth mouse parallax
+    document.addEventListener('mousemove', e => {
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const heroH = hero.offsetHeight;
+      const ratio = Math.min(scrollY / heroH, 1);
+
+      // Scroll-based parallax (different speeds per layer)
+      plSky.style.transform = `translateY(${scrollY * 0.15}px)`;
+      plFar.style.transform = `translateY(${scrollY * 0.28}px)`;
+      plMid.style.transform = `translateY(${scrollY * 0.45}px)`;
+      plFore.style.transform = `translateY(${scrollY * 0.62}px)`;
+
+      // Progress bar
+      if (progress) progress.style.height = (ratio * 100) + '%';
+
+      // Fade out content on scroll
+      const content = document.querySelector('.hero-content');
+      if (content) {
+        content.style.opacity = Math.max(1 - ratio * 2, 0);
+        content.style.transform = `translateY(${scrollY * 0.18}px)`;
+      }
+
+      ticking = false;
+    }
+
+    // Mouse parallax (subtle depth shift)
+    function animateMouse() {
+      mouseX = lerp(mouseX, targetMouseX, 0.06);
+      mouseY = lerp(mouseY, targetMouseY, 0.06);
+
+      const mxPx = mouseX * 14;
+      const myPx = mouseY * 10;
+      if (window.scrollY < hero.offsetHeight) {
+        plFar.style.transform = `translate(${mxPx * 0.3}px, ${myPx * 0.3 + window.scrollY * 0.28}px)`;
+        plMid.style.transform = `translate(${mxPx * 0.6}px, ${myPx * 0.6 + window.scrollY * 0.45}px)`;
+        plFore.style.transform = `translate(${mxPx * 1.2}px, ${myPx * 1.2 + window.scrollY * 0.62}px)`;
+      }
+      requestAnimationFrame(animateMouse);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    animateMouse();
+    updateParallax();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const year = btn.dataset.year;
+        document.querySelectorAll('.gallery-section').forEach(sec => {
+          const secYear = sec.dataset.yearSection;
+          const dividers = document.querySelectorAll('.leaf-divider');
+          if (year === 'all' || secYear === year) {
+            sec.style.display = '';
+            setTimeout(() => { sec.classList.add('visible'); }, 80);
+          } else {
+            sec.style.display = 'none';
+          }
+        });
+        // Handle dividers
+        document.querySelectorAll('.leaf-divider').forEach(d => {
+          d.style.display = year === 'all' ? '' : 'none';
+        });
+      });
+    });
+
+    // ── LIGHTBOX ──
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-caption');
+    const lbCount = document.getElementById('lb-counter');
+
+    function openLightbox(idx) {
+      currentLBIndex = idx;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function updateLightbox() {
+      const img = allImages[currentLBIndex];
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.label + ' — ' + img.alt;
+      lbCount.textContent = (currentLBIndex + 1) + ' / ' + allImages.length;
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      currentLBIndex = (currentLBIndex - 1 + allImages.length) % allImages.length;
+      updateLightbox();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      currentLBIndex = (currentLBIndex + 1) % allImages.length;
+      updateLightbox();
+    });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { currentLBIndex = (currentLBIndex - 1 + allImages.length) % allImages.length; updateLightbox(); }
+      if (e.key === 'ArrowRight') { currentLBIndex = (currentLBIndex + 1) % allImages.length; updateLightbox(); }
+    });
+  </script>
+  <script>
+    feather.replace();
+
+    // Mobile Menu Toggle
+    document.getElementById('navbarToggle').addEventListener('click', function () {
+      const menu = document.getElementById('navbarMenu');
+      menu.classList.toggle('is-active');
+      // Update icon if using feather
+      const icon = this.querySelector('i');
+      if (icon && icon.hasAttribute('data-feather')) {
+        icon.setAttribute('data-feather', menu.classList.contains('is-active') ? 'x' : 'menu');
+        feather.replace();
+      }
+    });
+  </script>
+</body>
+
+</html>
